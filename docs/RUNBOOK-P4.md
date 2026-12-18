@@ -2,7 +2,7 @@
 
 > 适用：CivSwitch 已固化（触发存档 `XSTRIG.Civ7Save` 已装），PC 与 S2 同网段
 > （下文以 `<PC_IP>` / `<S2_IP>` 代指两端的局域网地址）。
-> 引擎目录：本包 `port\`；对引擎的改动见 `CHANGES.md`。
+> 引擎目录：本包 `engine\`；对引擎的改动见 `CHANGES-kit.md`。
 
 ## 1. 控制台侧（Switch 2）
 
@@ -30,25 +30,25 @@ python -u .\save-tools\restore_save.py <backup-dir> <S2_IP> 9026
 引擎必须用 `danger-full-access` 跑（默认沙箱禁止管道式 child_process，P3 已确认）。
 
 ```powershell
-node .\port\engine\run.cjs <PC_IP>
+node .\engine\run.cjs <PC_IP>
 ```
 
 等它打印 `Run folder: …` 与 `Waiting for Civilization VII via CivSwitch at <PC_IP>:39380.` 后：
 
 ```powershell
-python -u .\save-tools\send_js.py <S2_IP> .\port\payload.js
+python -u .\send_js.py <S2_IP> .\bridge\payload.js
 ```
 
-桥接文件用 `port\payload.js`；首次使用前先跑 `set-pc-ip.ps1 -PcIp <PC_IP>` 把 PC 地址写进去。
+桥接文件用 `bridge\payload.js`；首次使用前先跑 `set-pc-ip.ps1 -PcIp <PC_IP>` 把 PC 地址写进去。
 
 ## 4. 判读
 
 - 成功：`FS execution verified. Original instructions restored and scratch cleaned up.` / `Restart the console when finished.`，exit 0。
-- 失败：`The run stopped. Keep the runs folder and restart the console before trying again.`，exit 1 → 读 `runs\<session>\switch2\acquisition.log` 与 `switch2\pipeline.json`、`switch2\memory\reserved-gap-*.json` 的 `error` 字段。
+- 失败：`The run stopped. Keep the runs folder and restart the console before trying again.`，exit 1 → 读 `runs\switch2-XXXXXX\switch2\acquisition.log` 与 `switch2\pipeline.json`、`switch2\memory\reserved-gap-*.json` 的 `error` 字段。
 - 已知失败模式：
   - `Unexpected wait-synchronization result: 59905`（0xEA01）= join 轮询超时没被识别（已打补丁：`thread-code.json` 的 `waitTimeoutResult` 0xE901→0xEA01）；若还出现看补丁是否被覆盖。
   - `Console response timed out; restart the application` = 控制台 app 已 wedge，只能重启。
-- 每次 run 的 run 目录都在 `port\engine\runs\switch2-XXXXXX\`（不删，留证据）。
+- 每次 run 的 run 目录都在仓库根的 `runs\switch2-XXXXXX\`（不删，留证据）。
 
 ## 5. 证据/留档
 
