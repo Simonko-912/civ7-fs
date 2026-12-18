@@ -78,18 +78,18 @@ App-only qualification passed bootstrap CRC/memory checks, memory mapping, mount
 From the project root:
 
 ```sh
-python port/tools/core_derive.py
-python port/tools/app_validate.py
-python port/tools/mount_verify.py
-python port/tools/mount_probe_validate.py
-python port/tools/residual_validate.py
-python port/validate_offsets.py port/sdk-functions.civ7.json port/sdk-layout.civ7.json port/civ7-app/*.json
+python tools/core_derive.py
+python tools/app_validate.py
+python tools/mount_verify.py
+python tools/mount_probe_validate.py
+python tools/residual_validate.py
+python tools/validate_offsets.py targets/civ7/sdk-functions.json targets/civ7/sdk-layout.json targets/civ7/app/*.json
 ```
 
-From `port/` with Node 22+:
+From the repo root with Node 22+:
 
 ```sh
-node --test engine/target.test.cjs engine/test.cjs engine/switch2/retained/*.test.cjs engine/switch2/ro/layout.test.cjs engine/switch2/memory/wave-overlap.test.cjs test_civ_bridge.cjs
+node --test engine/target.test.cjs engine/switch2/retained/*.test.cjs engine/switch2/ro/layout.test.cjs engine/switch2/memory/wave-overlap.test.cjs bridge/test_civ_bridge.cjs
 ```
 
 Current results: **41/41 tests passed**, 94 JavaScript files passed syntax checks, and all 60 emitted signatures matched. Hardware execution remains a separate staged bring-up.

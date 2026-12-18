@@ -100,16 +100,20 @@ Source of truth: `ns2jb-main/engine/lib/native.cjs`, `engine/lib/connection.cjs`
 
 ## 3. Port layers (workstreams)
 
-- **A. Console bridge** (`port/payload.js` + `port/test_bridge.py`):
+(The workstreams were planned under a `port/` prefix; as shipped they live in
+`bridge/` (console bridge), `targets/civ7/` (constants) and `docs/reports/`
+(audit + requirements reports). Paths below reflect the shipped layout.)
+
+- **A. Console bridge** (`bridge/payload.js` + `bridge/test_bridge.py`):
   implements §2 over §1 primitives. HELLO fields from a CONFIG block at top.
 - **B. Constants**: Civ7 equivalents for every offset the engine uses
   (`ns2jb-main/engine/shared/sdk-functions.json`, `sdk-layout.json`, plus every
   numeric offset passed to `.call(`/`exchange(`/`callAddress(` anywhere in `engine/`).
-  Find each in `dump/`, emit `port/sdk-functions.civ7.json` (same schema) +
-  `port/OFFSETS-REPORT.md`.
+  Find each in `dump/`, emit `targets/civ7/sdk-functions.json` (same schema) +
+  `docs/reports/OFFSETS-REPORT.md`.
 - **C. App-layer audit**: `engine/switch2/app/*`, `engine/lib/*`, `engine/shared/*` →
-  `port/PORT-APP-LAYER.md`: every SmileBASIC-specific assumption, severity, required change.
+  `docs/reports/PORT-APP-LAYER.md`: every SmileBASIC-specific assumption, severity, required change.
 - **D. fs-stage requirements**: `engine/switch2/{memory,retained,ro,process}/*` →
-  `port/PORT-FS-REQUIREMENTS.md`: what the host app process must provide
+  `docs/reports/PORT-FS-REQUIREMENTS.md`: what the host app process must provide
   (save-FS free space, mount types, thread creation/affinity, timing windows,
   IPC buffer sizes/counts), hard requirement vs tunable.
